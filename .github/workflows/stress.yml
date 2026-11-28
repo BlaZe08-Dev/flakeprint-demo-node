@@ -13,4 +13,4 @@ jobs:
     with:
       command: npm ci && npm test
       results: reports/junit*.xml
-      runs: ${{ inputs.runs }}
+      runs: ${{ fromJSON(inputs.runs) }}   # dispatch inputs arrive as strings
