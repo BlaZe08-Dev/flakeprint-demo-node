@@ -11,6 +11,8 @@ jobs:
   stress:
     uses: raunaksahahere/flakeprint/.github/workflows/stress.yml@v0
     with:
-      command: npm ci && npm test
+      # One command, no `&&`: the reusable workflow pastes `command` unquoted into bash, so
+      # `npm ci && npm test` would stress only `npm ci`. install-ci-test = npm ci, then npm test.
+      command: npm install-ci-test
       results: reports/junit*.xml
       runs: ${{ fromJSON(inputs.runs) }}   # dispatch inputs arrive as strings
