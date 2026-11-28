@@ -1,0 +1,30 @@
+# Runs the suite and records every attempt with Flakeprint on the flakeprint-data branch.
+# When a run fails, "Re-run failed jobs": a test that flips between attempts on the same commit is
+# confirmed flaky. Running the workflow again on the same commit (workflow_dispatch) counts too.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write   # history on the flakeprint-data branch
+  actions: read     # exact job links
+  pull-requests: write   # sticky PR comment
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: tests
+        run: npm test
+      - uses: raunaksahahere/flakeprint@v0
+        if: ${{ !cancelled() }}
+        with:
+          results: "reports/junit*.xml"
+          test-outcome: ${{ steps.tests.outcome }}

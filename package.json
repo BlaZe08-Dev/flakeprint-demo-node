@@ -1,0 +1,21 @@
+{
+  "name": "flakeprint-demo-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small orders/checkout API with intentionally flaky Vitest tests, used to demo Flakeprint.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

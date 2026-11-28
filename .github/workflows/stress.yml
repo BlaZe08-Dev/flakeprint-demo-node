@@ -1,0 +1,16 @@
+# Flakeprint stress: the same suite N times on Linux, Windows and macOS, under TZ=UTC and
+# TZ=Asia/Kolkata. The dashboard's "Run stress" button dispatches this file with `runs`.
+name: flakeprint-stress
+on:
+  workflow_dispatch:
+    inputs:
+      runs: { type: number, default: 5, description: Runs per environment }
+permissions:
+  contents: read
+jobs:
+  stress:
+    uses: raunaksahahere/flakeprint/.github/workflows/stress.yml@v0
+    with:
+      command: npm ci && npm test
+      results: reports/junit*.xml
+      runs: ${{ inputs.runs }}
